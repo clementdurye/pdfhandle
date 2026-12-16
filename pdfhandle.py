@@ -82,6 +82,14 @@ def fusionner():
     if len(pdfs) < 2:
         print(f"Déposez au moins deux PDF dans {FUSION}")
         return
+    for i, f in enumerate(pdfs, 1):
+        print(f"  {i}. {f.name}")
+    texte = input("Ordre (ex. 3,1,2) ou Entrée pour garder celui-ci : ")
+    if texte.strip():
+        numeros = [int(n) for n in re.findall(r"\d+", texte)]
+        if not numeros or any(not 1 <= n <= len(pdfs) for n in numeros):
+            raise ValueError("un numéro n'est pas dans la liste")
+        pdfs = [pdfs[n - 1] for n in numeros]
     ecrivain = PdfWriter()
     for f in pdfs:
         print(f"  + {f.name}")
